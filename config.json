@@ -1,0 +1,59 @@
+{
+  "system": {
+    "port": 5000,
+    "debug": true,
+    "update_interval_seconds": 3
+  },
+  "database": {
+    "type": "sqlite",
+    "name": "cargoshield.db"
+  },
+  "fleet": [
+    {
+      "boat_id": "BOAT_001",
+      "boat_name": "Carthage I",
+      "cargo_weight": 2000,
+      "start_lat": 36.95,
+      "start_lon": 10.34
+    },
+    {
+      "boat_id": "BOAT_002",
+      "boat_name": "Bizerte II",
+      "cargo_weight": 3500,
+      "start_lat": 37.10,
+      "start_lon": 10.18
+    },
+    {
+      "boat_id": "BOAT_003",
+      "boat_name": "Sfax III",
+      "cargo_weight": 1500,
+      "start_lat": 36.82,
+      "start_lon": 10.65
+    }
+  ],
+  "sensors": {
+    "gps": true,
+    "fuel": true,
+    "rpm": true,
+    "speed": true,
+    "tilt": true,
+    "wave_height": true,
+    "battery": true,
+    "solar": true,
+    "water_temperature": true,
+    "weather": true
+  },
+  "thresholds": {
+    "tilt_danger": 3.5,
+    "tilt_warning": 2.0,
+    "wave_danger": 3.5,
+    "wave_warning": 2.5,
+    "fuel_danger": 10,
+    "fuel_warning": 25
+  },
+  "ml": {
+    "training_samples": 1000,
+    "model_fuel": "random_forest_regressor",
+    "model_risk": "random_forest_classifier"
+  }
+}
